@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Kabupaten Sampang, Madura</title>
+  <meta name="description" content="Profil Kabupaten Sampang, Madura: geografi, budaya, makanan khas, kesenian, pantai, wisata, dan fakta unik." />
+  <style>
+    :root{
+      --bg:#0f172a;           /* slate-900 */
+      --card:#111827;         /* gray-900 */
+      --muted:#94a3b8;        /* slate-400 */
+      --text:#e5e7eb;         /* gray-200 */
+      --brand:#38bdf8;        /* sky-400 */
+      --brand-2:#22d3ee;      /* cyan-400 */
+      --accent:#f59e0b;       /* amber-500 */
+    }
+    
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:radial-gradient(1200px 600px at 80% -10%, rgba(34,211,238,.15), transparent 60%),
+                                        radial-gradient(1000px 500px at 10% -20%, rgba(56,189,248,.18), transparent 60%),
+                                        var(--bg); color:var(--text); font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Arial, "Apple Color Emoji", "Segoe UI Emoji"; -webkit-text-size-adjust:100%; text-size-adjust:100%; overflow-x:hidden}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+
+    .container{max-width:1100px;margin:0 auto;padding:24px}
+    @media (max-width:520px){.container{padding:18px}}
+
+    header{
+      position:sticky;top:0;z-index:40;backdrop-filter:saturate(140%) blur(10px);
+      background:rgba(15,23,42,.7); border-bottom:1px solid rgba(148,163,184,.1);
+    }
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:.3px}
+    .brand .logo{width:34px;height:34px;border-radius:8px;background:linear-gradient(135deg,var(--brand),var(--brand-2));display:grid;place-items:center;font-weight:800;color:#001018;position:relative;overflow:hidden}
+    .brand .logo:after{content:"";position:absolute;inset:0;background:conic-gradient(from var(--rot,0deg),transparent 0 60%,rgba(255,255,255,.2) 60% 70%,transparent 70% 100%);animation:spin 6s linear infinite}
+    @keyframes spin{to{--rot:360deg}}
+    .nav a:hover{color:var(--brand)}
+
+    .hero{position:relative;display:block;padding:0;height:56vh;min-height:360px;border-radius:14px;overflow:hidden}
+    /* gunakan foto Monumen Trunojoyo sebagai background */
+    .hero:before{content:"";position:absolute;inset:0;background:url('image/MONUMEN_TRUNOJOYO_SAMPANG_2.jpg') center/cover no-repeat;filter:saturate(115%) contrast(1.05)}
+    .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg, rgba(2,6,23,.35), rgba(2,6,23,.75) 55%, rgba(2,6,23,.9))}
+    .hero .inner{position:relative;z-index:1;height:100%;display:flex;align-items:center}
+    .hero h1{font-size:clamp(30px,6vw,56px);line-height:1.05;margin:0 0 10px}
+    .hero .welcome{font-weight:900;letter-spacing:.6px;background:linear-gradient(90deg, #fff, #e0f2fe 30%, #99f6e4 60%, #fef08a);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 6px 30px rgba(56,189,248,.25)}
+    .hero p{color:#cbd5e1;margin:0 0 18px;max-width:65ch}
+    .hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+    /* wave dekoratif bawah hero */
+    .hero .wave{position:absolute;left:0;right:0;bottom:-1px;height:60px;pointer-events:none;opacity:.7}
+    .btn{padding:12px 16px;border-radius:12px;border:1px solid rgba(148,163,184,.18);background:#0b1220;min-height:44px;line-height:1.2}
+    .btn.primary{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#082731;font-weight:700;border:none}
+    .btn:hover{transform:translateY(-1px);transition:.2s}
+
+    .grid{display:grid;gap:16px}
+    @media (max-width:520px){.grid{gap:12px}}
+    .grid.cols-3{grid-template-columns:repeat(3,1fr)}
+    .grid.cols-2{grid-template-columns:repeat(2,1fr)}
+    @media (max-width:900px){.hero{grid-template-columns:1fr}.grid.cols-3,.grid.cols-2{grid-template-columns:1fr}}
+
+    section{padding:28px 0}
+    @media (max-width:520px){section{padding:20px 0}}
+    .section-title{font-size:22px;margin:0 0 14px}
+    .section-sub{color:var(--muted);margin:0 0 18px}
+
+    .card{background:linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,0)); border:1px solid rgba(148,163,184,.14); border-radius:14px; padding:16px; position:relative; overflow:hidden}
+    @media (max-width:520px){.card{padding:14px}}
+    .card:before{content:""; position:absolute; inset:-1px; border-radius:14px; padding:1px; background:linear-gradient(135deg, rgba(56,189,248,.25), rgba(34,211,238,.15), rgba(245,158,11,.2)); -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite:xor; mask-composite:exclude; pointer-events:none; opacity:.35}
+    .card:hover{transform:translateY(-2px); transition:.25s ease; box-shadow:0 8px 24px rgba(2,6,23,.35)}
+    .card h3{margin:0 0 8px;font-size:18px}
+    /* Food cards */
+    .food-grid .card{padding:0; overflow:hidden}
+    .food-grid .img-wrap{position:relative; aspect-ratio:16/10; overflow:hidden}
+    .food-grid .img-wrap img{width:100%; height:100%; object-fit:cover; display:block; transform:scale(1.02); transition:transform .5s ease, filter .5s ease}
+    .food-grid .body{padding:14px}
+    .food-grid .card:hover .img-wrap img{transform:scale(1.06); filter:saturate(110%)}
+    @media (max-width:520px){.food-grid .body{padding:12px}}
+    .pill{display:inline-block;padding:6px 10px;border-radius:999px;border:1px solid rgba(148,163,184,.25);color:var(--muted);font-size:12px;background:rgba(2,6,23,.35)}
+
+    /* Fancy headings */
+    .section-title{position:relative; display:inline-block}
+    .section-title:after{content:""; position:absolute; left:0; bottom:-6px; width:42%; height:3px; background:linear-gradient(90deg, var(--brand), var(--brand-2), transparent)}
+
+    /* Table enhancements */
+    .table-wrap{overflow:auto; border-radius:12px; border:1px solid rgba(148,163,184,.18); background:linear-gradient(180deg, rgba(2,6,23,.7), rgba(2,6,23,.4))}
+    table.keren{width:100%; border-collapse:separate; border-spacing:0}
+    table.keren thead th{position:sticky; top:0; backdrop-filter:saturate(140%) blur(6px); background:rgba(15,23,42,.85); border-bottom:1px solid rgba(148,163,184,.28)}
+    table.keren th, table.keren td{border-right:1px solid rgba(148,163,184,.15)}
+    table.keren th:last-child, table.keren td:last-child{border-right:none}
+    table.keren th{padding:10px; font-weight:700; color:#dbeafe}
+    table.keren td{padding:10px}
+    table.keren tbody tr:nth-child(odd){background:rgba(148,163,184,.05)}
+    table.keren tbody tr:hover{background:rgba(56,189,248,.08)}
+    .badge{display:inline-flex; align-items:center; gap:6px; padding:4px 8px; border-radius:999px; font-size:12px; font-weight:700}
+    .badge.true{background:rgba(34,197,94,.18); color:#bbf7d0; border:1px solid rgba(34,197,94,.35)}
+    .badge.false{background:rgba(239,68,68,.18); color:#fecaca; border:1px solid rgba(239,68,68,.35)}
+    .icon{font-family:system-ui, -apple-system, Segoe UI, Roboto, Arial; font-weight:900}
+
+    .list{margin:0;padding-left:18px;color:var(--text)}
+    .list li{margin:6px 0}
+
+    .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    @media (max-width:900px){.gallery{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:520px){.gallery{grid-template-columns:1fr}}
+    .gallery .ph{position:relative;aspect-ratio:16/10;border-radius:14px;overflow:hidden;background:#0b1220;border:1px solid rgba(148,163,184,.18)}
+    .gallery .ph img{width:100%;height:100%;object-fit:cover;transform:scale(1.02);transition:transform .5s ease, filter .5s ease}
+    .gallery .ph:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg, transparent 55%, rgba(2,6,23,.45) 80%, rgba(2,6,23,.75));pointer-events:none}
+    .gallery .cap{position:absolute;left:10px;right:10px;bottom:10px;display:flex;align-items:center;gap:8px}
+    .gallery .cap .badge{backdrop-filter:saturate(140%) blur(6px);background:rgba(2,6,23,.55);border:1px solid rgba(148,163,184,.28);color:#dbeafe}
+    .gallery .cap .title{margin-left:auto;font-weight:800;letter-spacing:.3px;font-size:14px;color:#000;text-shadow:none}
+    .gallery .ph:active img{transform:scale(1.01)}
+    .gallery .ph:hover img{transform:scale(1.06);filter:saturate(115%)}
+
+    footer{border-top:1px solid rgba(148,163,184,.12); padding:24px 0; color:var(--muted); font-size:14px}
+
+    /* micro-interactions */
+    .reveal{opacity:0;transform:translateY(12px);transition:opacity .45s ease, transform .45s ease}
+    .reveal.show{opacity:1;transform:none}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo">S</div>
+        <div>
+          <div>Kabupaten Sampang</div>
+          <div style="font-weight:400;color:var(--muted);font-size:12px">Pulau Madura, Jawa Timur</div>
+        </div>
+      </div>
+      <nav class="site-nav" style="display:flex;gap:14px;flex-wrap:wrap;align-items:center">
+        <a href="#tentang">Tentang</a>
+        <a href="#geografi">Geografi</a>
+        <a href="#budaya">Budaya</a>
+        <a href="#makanan">Makanan</a>
+        <a href="#kesenian">Kesenian</a>
+        <a href="#pantai">Pantai</a>
+        <a href="#fakta">Fakta</a>
+        <a href="#konflik">Konflik</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="tentang" class="hero" aria-label="Welcome Sampang">
+      <div class="container inner">
+        <div>
+          <div class="reveal" style="margin-bottom:4px"><span class="pill" style="backdrop-filter:saturate(140%) blur(6px)">Welcome Sampang</span></div>
+          <h1 class="reveal welcome">Kabupaten Sampang</h1>
+          <p class="reveal" style="transition-delay:.05s">Sampang merupakan salah satu kabupaten di Pulau Madura, Jawa Timur. Wilayahnya memadukan pesisir, perbukitan kapur, dan kawasan pertanian dengan kekayaan budaya Madura yang kental.</p>
+          <div class="cta reveal" style="transition-delay:.1s">
+            <a class="btn primary" href="#makanan">Jelajahi Kuliner</a>
+            <a class="btn" href="#pantai">Destinasi Pantai</a>
+          </div>
+        </div>
+      </div>
+      <!-- wave svg -->
+      <svg class="wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,64 C240,120 480,0 720,48 C960,96 1200,96 1440,48 L1440,120 L0,120 Z" fill="url(#g)" opacity=".85"></path>
+        <defs>
+          <linearGradient id="g" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#22d3ee" stop-opacity=".35"/>
+            <stop offset="60%" stop-color="#38bdf8" stop-opacity=".25"/>
+            <stop offset="100%" stop-color="#f59e0b" stop-opacity=".2"/>
+          </linearGradient>
+        </defs>
+      </svg>
+    </section>
+
+    <section id="geografi">
+      <h2 class="section-title reveal">Geografi & Iklim</h2>
+      <p class="section-sub reveal" style="transition-delay:.05s">Topografi didominasi perbukitan kapur dengan pesisir di sisi selatan dan utara. Iklim tropis kering dengan musim kemarau panjang menjadikan budaya tandur dan pengelolaan air sangat penting.</p>
+      <div class="grid cols-3">
+        <div class="card reveal"><h3>Letak</h3><p>Berada di bagian tengah Pulau Madura, berbatasan dengan Bangkalan (barat), Pamekasan (timur), dan Laut Jawa (selatan-utara).</p></div>
+        <div class="card reveal" style="transition-delay:.05s"><h3>Curah Hujan</h3><p>Relatif rendah dibanding Jawa daratan; kemarau kering memengaruhi pola tanam dan jenis tanaman seperti jagung & tembakau.</p></div>
+        <div class="card reveal" style="transition-delay:.1s"><h3>Keunikan Alam</h3><p>Gua karst, pantai berpasir kecokelatan, serta lahan garam tradisional di beberapa titik pesisir.</p></div>
+      </div>
+    </section>
+
+    <section id="budaya">
+      <h2 class="section-title reveal">Budaya & Tradisi</h2>
+      <p class="section-sub reveal" style="transition-delay:.05s">Masyarakat Sampang menjunjung tinggi nilai kekeluargaan, religiusitas, dan adat Madura yang khas.</p>
+      <div class="grid cols-3">
+        <div class="card reveal"><h3>Bahasa</h3><p>Bahasa Madura dialek Sumenep–Pamekasan–Sampang, dengan kosakata khas pesisir.</p></div>
+        <div class="card reveal" style="transition-delay:.05s"><h3>Tradisi</h3><ul class="list"><li>Rokat Tase' (selamatan laut)</li><li>Rokat Bumi</li><li>Molodhan (peringatan Maulid)</li></ul></div>
+        <div class="card reveal" style="transition-delay:.1s"><h3>Kerajinan</h3><p>Batik Madura bernuansa terang, anyaman, dan seni ukir sederhana pada kayu lokal.</p></div>
+      </div>
+    </section>
+
+    <section id="makanan">
+      <h2 class="section-title reveal">Makanan Khas</h2>
+      <p class="section-sub reveal" style="transition-delay:.05s">Cita rasa gurih-pedas dengan bumbu rempah kuat menjadi ciri khas kuliner Sampang dan Madura pada umumnya.</p>
+      <div class="grid cols-3 food-grid">
+        <div class="card reveal">
+          <div class="img-wrap"><img src="image/satemadura.jpg" alt="Sate Madura"></div>
+          <div class="body">
+            <h3>Sate Madura</h3>
+            <p>Terkenal dengan bumbu kacang kental dan sambal kecap pedas. Variasi ayam dan kambing populer di Sampang.</p>
+          </div>
+        </div>
+        <div class="card reveal" style="transition-delay:.05s">
+          <div class="img-wrap"><img src="image/sotosampang.jpg" alt="Soto Sampang"></div>
+          <div class="body">
+            <h3>Soto Sampang</h3>
+            <p>Soto daging dengan kuah bening-gurih, disajikan dengan koya, perasan jeruk, dan sambal.</p>
+          </div>
+        </div>
+        <div class="card reveal" style="transition-delay:.1s">
+          <div class="img-wrap"><img src="image/nasi-serpang.jpg" alt="Nasi Serpang"></div>
+          <div class="body">
+            <h3>Nasi Serpang</h3>
+            <p>Nasi campur khas pesisir dengan lauk beragam: dendeng, sambal tongkol, serundeng, telur bumbu, dll.</p>
+          </div>
+        </div>
+        <div class="card reveal" style="transition-delay:.15s">
+          <div class="img-wrap"><img src="image/tajinsobih.jpg" alt="Tajin Sobih"></div>
+          <div class="body">
+            <h3>Tajin Sobih</h3>
+            <p>Bubur manis dari ketan hitam dan santan, populer sebagai takjil.</p>
+          </div>
+        </div>
+        <div class="card reveal" style="transition-delay:.2s">
+          <div class="img-wrap"><img src="image/kaldukokot.jpg" alt="Kaldu Kokot"></div>
+          <div class="body">
+            <h3>Kaldu Kokot</h3>
+            <p>Sup kaki sapi dengan kacang hijau, kuah rempah yang pekat dan menghangatkan.</p>
+          </div>
+        </div>
+        <div class="card reveal" style="transition-delay:.25s">
+          <div class="img-wrap"><img src="image/lontongkupang.jpg" alt="Lontong Kupang"></div>
+          <div class="body">
+            <h3>Lontong Kupang</h3>
+            <p>Olahan kerang kecil (kupang) dengan kuah segar, petis, dan perasan jeruk nipis.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="kesenian">
+      <h2 class="section-title reveal">Kesenian Daerah</h2>
+      <div class="grid cols-3">
+        <div class="card reveal"><h3>Karapan Sapi</h3><p>Ikon budaya Madura. Di Sampang, karapan menjadi ajang silaturahmi dan kebanggaan desa.</p></div>
+        <div class="card reveal" style="transition-delay:.05s"><h3>Macapat & Mamaca</h3><p>Tradisi tembang dan pembacaan naskah beraksara pegon untuk hikmah dan nasihat.</p></div>
+        <div class="card reveal" style="transition-delay:.1s"><h3>Hadrah & Saman Lokal</h3><p>Bernuansa religius, sering hadir pada perayaan Maulid dan hajatan.</p></div>
+      </div>
+    </section>
+
+    <section id="pantai">
+      <h2 class="section-title reveal">Pantai dan Wisata Alam</h2>
+      <p class="section-sub reveal" style="transition-delay:.05s">Garis pantai Sampang menawarkan panorama matahari terbenam yang hangat, serta spot kuliner laut sederhana namun autentik.</p>
+      <div class="gallery">
+        <div class="ph reveal">
+          <img src="image/pantai-camplong.jpg" alt="Pantai Camplong">
+          <div class="cap"><span class="badge">Pantai</span><div class="title">Pantai Camplong</div></div>
+        </div>
+        <div class="ph reveal" style="transition-delay:.05s">
+          <img src="image/pantainepa.jpg" alt="Pantai Nepa">
+          <div class="cap"><span class="badge">Pantai</span><div class="title">Pantai Nepa</div></div>
+        </div>
+        <div class="ph reveal" style="transition-delay:.1s">
+          <img src="image/hutannepa.jpg" alt="Hutan Kera Nepa">
+          <div class="cap"><span class="badge">Hutan</span><div class="title">Hutan Kera Nepa</div></div>
+        </div>
+        <div class="ph reveal" style="transition-delay:.15s">
+          <img src="image/lonmalang.jpg" alt="Pantai Lon Malang">
+          <div class="cap"><span class="badge">Pantai</span><div class="title">Pantai Lon Malang</div></div>
+        </div>
+        <div class="ph reveal" style="transition-delay:.2s">
+          <img src="image/pantaijodoh.jpg" alt="Pantai Jodoh">
+          <div class="cap"><span class="badge">Pantai</span><div class="title">Pantai Jodoh</div></div>
+        </div>
+        <div class="ph reveal" style="transition-delay:.25s">
+          <img src="image/garamsampang.jpg" alt="Lahan Garam Sampang">
+          <div class="cap"><span class="badge">Ikonik</span><div class="title">Lahan Garam</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="fakta">
+      <h2 class="section-title reveal">Fakta Unik</h2>
+      <div class="grid cols-3">
+        <div class="card reveal"><h3>Dialek & Sapaan</h3><p>Penggunaan sapaan khas seperti ben, tak, bhâ'-bhâ' menjadi identitas lokal.</p></div>
+        <div class="card reveal" style="transition-delay:.05s"><h3>Kuliner Pedas</h3><p>Sambal terasi dan cabe rawit mendominasi; pedas dianggap meningkatkan selera makan.</p></div>
+        <div class="card reveal" style="transition-delay:.1s"><h3>Religius</h3><p>Banyak pesantren dan majelis ilmu; kalender acara keagamaan aktif sepanjang tahun.</p></div>
+        <div class="card reveal" style="transition-delay:.15s"><h3>Ekonomi Lokal</h3><p>Pertanian jagung, garam rakyat, perikanan, dan perdagangan kecil-kecilan.</p></div>
+        <div class="card reveal" style="transition-delay:.2s"><h3>Arsitektur</h3><p>Rumah sederhana dengan teras lebar untuk berkumpul, pagar kayu, dan warna kontras.</p></div>
+        <div class="card reveal" style="transition-delay:.25s"><h3>Transportasi</h3><p>Akses via Jembatan Suramadu (dari Bangkalan) kemudian melintasi jalur tengah Pulau Madura.</p></div>
+      </div>
+    </section>
+
+    <section id="tips">
+      <h2 class="section-title reveal">Tips Kunjungan</h2>
+      <div class="grid cols-2">
+        <div class="card reveal">
+          <h3>Waktu Terbaik</h3>
+          <p>Musim kemarau awal–pertengahan saat langit cerah. Sore hari cocok untuk menikmati pantai dan kuliner.</p>
+          <ul class="list">
+            <li>Bawa topi, kacamata, dan air minum cukup.</li>
+            <li>Gunakan pakaian sopan saat ke tempat ibadah dan acara adat.</li>
+          </ul>
+        </div>
+        <div class="card reveal" style="transition-delay:.05s">
+          <h3>Etika Lokal</h3>
+          <p>Hargai norma setempat, terutama saat memotret orang. Sapa dengan ramah; senyum membuka percakapan.</p>
+          <ul class="list">
+            <li>Tawar-menawar di pasar dilakukan dengan santun.</li>
+            <li>Jaga kebersihan pantai dan area publik.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="konflik">
+      <h2 class="section-title reveal">Konflik Sunni–Syiah di Sampang</h2>
+      <p class="pill reveal" style="margin:6px 0 0;display:inline-block">Ringkasan netral: edukasi, pemulihan, dan dialog</p>
+      <p class="section-sub reveal" style="transition-delay:.05s">Bagian ini merangkum konflik Sunni–Syiah di Kabupaten Sampang (khususnya Kecamatan Omben dan sekitarnya) secara singkat dan faktual untuk tujuan informasi publik.</p>
+
+      <div class="grid cols-3">
+        <div class="card reveal">
+          <h3>Ringkasan</h3>
+          <p>Ketegangan terkait perbedaan mazhab telah muncul sejak awal 2000-an dan menguat pada 2011–2012. Insiden puncak terjadi di Dusun Nangkrenang, Desa Karang Gayam (Omben), yang berujung pada serangan, kerusakan rumah, dan perpindahan warga Syiah.</p>
+        </div>
+        <div class="card reveal" style="transition-delay:.05s">
+          <h3>Penyebab Utama</h3>
+          <ul class="list">
+            <li>Perbedaan keyakinan/mazhab dan persepsi dakwah.</li>
+            <li>Ketegangan internal kekerabatan dan dinamika lokal.</li>
+            <li>Mobilisasi massa serta kurangnya kanal dialog yang efektif.</li>
+          </ul>
+        </div>
+        <div class="card reveal" style="transition-delay:.1s">
+          <h3>Dampak</h3>
+          <ul class="list">
+            <li>Korban jiwa dan luka pada puncak konflik tahun 2012.</li>
+            <li>Pembakaran/kerusakan rumah dan fasilitas warga.</li>
+            <li>Pengungsian komunitas Syiah, sebagian direlokasi di luar Sampang.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="grid cols-3" style="margin-top:12px">
+        <div class="card reveal">
+          <h3>Penanganan</h3>
+          <ul class="list">
+            <li>Langkah keamanan dan proses hukum terhadap pelanggaran.</li>
+            <li>Mediasi oleh pemda, tokoh agama, dan lembaga pusat.</li>
+            <li>Bantuan sosial dan dukungan bagi pengungsi/korban.</li>
+          </ul>
+        </div>
+        <div class="card reveal" style="transition-delay:.05s">
+          <h3>Tantangan</h3>
+          <ul class="list">
+            <li>Trauma sosial dan kepercayaan yang belum pulih.</li>
+            <li>Isu relokasi dan pemenuhan hak-hak warga terdampak.</li>
+            <li>Keterbatasan dialog lintas komunitas di tingkat akar rumput.</li>
+          </ul>
+        </div>
+        <div class="card reveal" style="transition-delay:.1s">
+          <h3>Upaya Lanjutan</h3>
+          <ul class="list">
+            <li>Dialog berkelanjutan dengan jaminan keamanan dan kesetaraan.</li>
+            <li>Pendidikan toleransi, literasi keagamaan, dan mitigasi hoaks.</li>
+            <li>Pemulihan ekonomi-komunitas dan rekonsiliasi berbasis desa.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card reveal" style="margin-top:12px;transition-delay:.15s">
+        <h3>Catatan</h3>
+        <p>Ringkasan ini bersifat informatif dan tidak menggantikan rujukan resmi. Untuk data rinci, lihat publikasi pemerintah, Komnas HAM, akademisi, dan media tepercaya.</p>
+      </div>
+
+    
+  <button id="backToTop" class="btn" style="position:fixed;right:16px;bottom:16px;z-index:50;opacity:0;transform:translateY(10px);transition:.3s;box-shadow:0 8px 24px rgba(2,6,23,.35);-webkit-tap-highlight-color:transparent">↑ Ke Atas</button>
+
+  <table border="1" cellspacing="0" cellpadding="5">
+
+  <thead>
+    <tr>
+      <th>No</th>
+      <th>Pernyataan</th>
+      <th>Benar</th>
+      <th>Salah</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1</td>
+      <td>Harmoni dalam keberagaman sangat penting untuk menciptakan lingkungan kerja yang inklusif dan produktif.</td>
+      <td>✔</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>Keberagaman pekerjaan tidak berkontribusi pada penciptaan harmoni di lingkungan kerja.</td>
+      <td></td>
+      <td>✘</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>Menerapkan nilai harmoni dalam keberagaman dapat membantu mengurangi konflik dan meningkatkan produktivitas di lingkungan masyarakat dan lingkungan kerja.</td>
+      <td>✔</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td>Menciptakan harmoni dalam keberagaman merupakan tanggung jawab pimpinan di tempat kerja, bukan tanggung jawab karyawan.</td>
+      <td></td>
+      <td>✘</td>
+    </tr>
+    <tr>
+      <td>5</td>
+      <td>Toleransi dan harmoni dalam keberagaman adalah konsep yang sama dan dapat digunakan secara bergantian.</td>
+      <td></td>
+      <td>✘</td>
+    </tr>
+  </tbody>
+</table>
+
+
+  <footer>
+    <div class="container">© 2025 Sampang, Madura — Halaman informatif sederhana</div>
+  </footer>
+
+  <script>
+    // Smooth scroll for internal links
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', e=>{
+        const id = a.getAttribute('href');
+        const el = document.querySelector(id);
+        if(el){ e.preventDefault(); el.scrollIntoView({behavior:'smooth', block:'start'}); }
+      })
+    })
+
+    // Reveal on scroll (subtle)
+    const io = new IntersectionObserver((entries)=>{
+      for(const ent of entries){ if(ent.isIntersecting){ ent.target.classList.add('show'); io.unobserve(ent.target); } }
+    }, {threshold:.12});
+    document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+    // Tiny dynamic accent on mouse move (parallax-like)
+    // Disable heavy mousemove effects on small screens for performance
+    const enableParallax = window.matchMedia('(pointer:fine)').matches;
+    if(enableParallax){
+      document.addEventListener('mousemove', (e)=>{
+        const x = e.clientX / window.innerWidth;
+        const y = e.clientY / window.innerHeight;
+        document.body.style.background = `radial-gradient(1200px 600px at ${x*100}% -10%, rgba(34,211,238,.15), transparent 60%),
+                                          radial-gradient(1000px 500px at 10% -20%, rgba(56,189,248,.18), transparent 60%),
+                                          var(--bg)`;
+        const hero = document.querySelector('.hero');
+        if(hero){ hero.style.transform = `translate3d(${(x-.5)*6}px, ${(y-.5)*4}px, 0)`; }
+      });
+    }
+
+    // Theme toggle removed per request (no light/dark mode)
+
+    // Back to top visibility
+    const backToTop = document.getElementById('backToTop');
+    window.addEventListener('scroll', ()=>{
+      const show = window.scrollY > 600;
+      backToTop.style.opacity = show ? 1 : 0;
+      backToTop.style.transform = show ? 'translateY(0)' : 'translateY(10px)';
+      backToTop.style.pointerEvents = show ? 'auto' : 'none';
+    });
+    backToTop.addEventListener('click', ()=>window.scrollTo({top:0, behavior:'smooth'}));
+  </script>
+</body>
+</html>
